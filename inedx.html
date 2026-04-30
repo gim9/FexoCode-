@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FexoCode — حلول تقنية متقدمة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #12121a;
+      --border: #1e1e2e;
+      --text: #f0eeff;
+      --muted: #8b8aa8;
+      --accent1: #7c3aed;
+      --accent2: #06b6d4;
+      --accent3: #f59e0b;
+      --accent4: #ec4899;
+      --grad1: linear-gradient(135deg, #7c3aed, #ec4899);
+      --grad2: linear-gradient(135deg, #06b6d4, #7c3aed);
+      --grad3: linear-gradient(135deg, #f59e0b, #ec4899);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ─── Noise overlay ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 5%;
+      backdrop-filter: blur(16px);
+      background: rgba(10,10,15,0.75);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.4rem;
+      font-weight: 700;
+      background: var(--grad1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: var(--grad1);
+      color: #fff !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 6px;
+      font-size: 0.85rem !important;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 5% 4rem;
+      position: relative;
+    }
+
+    /* Blobs */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.25;
+      pointer-events: none;
+    }
+    .blob-1 { width: 500px; height: 500px; background: #7c3aed; top: -100px; right: -100px; animation: float 8s ease-in-out infinite; }
+    .blob-2 { width: 400px; height: 400px; background: #06b6d4; bottom: 50px; left: -80px; animation: float 10s ease-in-out infinite reverse; }
+    .blob-3 { width: 300px; height: 300px; background: #ec4899; top: 40%; left: 40%; animation: float 6s ease-in-out infinite 2s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(124,58,237,0.15);
+      border: 1px solid rgba(124,58,237,0.4);
+      border-radius: 100px;
+      padding: 0.35rem 1rem;
+      font-size: 0.8rem;
+      color: #c4b5fd;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #7c3aed;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.5); }
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    .gradient-text {
+      background: var(--grad1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 580px;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--grad1);
+      color: #fff;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(124,58,237,0.4);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--text);
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent1);
+      background: rgba(124,58,237,0.08);
+    }
+
+    /* Metrics strip */
+    .metrics {
+      display: flex;
+      gap: 3rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 4rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+
+    .metric { text-align: center; }
+    .metric-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 2rem;
+      font-weight: 700;
+      background: var(--grad1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .metric-label { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── SERVICES ─── */
+    section { padding: 6rem 5%; position: relative; }
+
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent2);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 500px;
+      line-height: 1.8;
+      margin-bottom: 3.5rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .service-card:hover { transform: translateY(-4px); border-color: var(--accent1); }
+    .service-card:hover::before { opacity: 1; }
+
+    .card-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .icon-purple { background: rgba(124,58,237,0.15); }
+    .icon-cyan   { background: rgba(6,182,212,0.15); }
+    .icon-amber  { background: rgba(245,158,11,0.15); }
+    .icon-pink   { background: rgba(236,72,153,0.15); }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .card-tag {
+      display: inline-block;
+      margin-top: 1.2rem;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-family: 'Space Mono', monospace;
+    }
+    .tag-purple { background: rgba(124,58,237,0.2); color: #c4b5fd; }
+    .tag-cyan   { background: rgba(6,182,212,0.2); color: #67e8f9; }
+    .tag-amber  { background: rgba(245,158,11,0.2); color: #fcd34d; }
+    .tag-pink   { background: rgba(236,72,153,0.2); color: #f9a8d4; }
+
+    /* ─── ABOUT / CTA BANNER ─── */
+    .cta-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 5rem 5%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .cta-visual {
+      position: relative;
+      height: 320px;
+    }
+
+    .code-block {
+      background: #0d0d16;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      line-height: 1.9;
+      color: var(--muted);
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .code-block .kw  { color: #c4b5fd; }
+    .code-block .fn  { color: #67e8f9; }
+    .code-block .str { color: #fcd34d; }
+    .code-block .cm  { color: #3d3d5c; }
+    .code-block .num { color: #f9a8d4; }
+
+    .code-cursor {
+      display: inline-block;
+      width: 8px; height: 14px;
+      background: var(--accent1);
+      vertical-align: middle;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    /* ─── PROCESS ─── */
+    .process-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .step {
+      display: flex;
+      gap: 1.5rem;
+      padding: 1.8rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: flex-start;
+    }
+
+    .step:last-child { border-bottom: none; }
+
+    .step-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent1);
+      min-width: 2rem;
+      padding-top: 4px;
+    }
+
+    .step-title { font-weight: 600; margin-bottom: 0.4rem; }
+    .step-desc  { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .testimonial {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.8rem;
+    }
+
+    .stars { color: var(--accent3); font-size: 0.85rem; margin-bottom: 1rem; letter-spacing: 2px; }
+
+    .quote {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .client {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .av1 { background: rgba(124,58,237,0.2); color: #c4b5fd; }
+    .av2 { background: rgba(6,182,212,0.2); color: #67e8f9; }
+    .av3 { background: rgba(236,72,153,0.2); color: #f9a8d4; }
+
+    .client-name { font-weight: 600; font-size: 0.9rem; }
+    .client-role { font-size: 0.8rem; color: var(--muted); }
+
+    /* ─── CONTACT ─── */
+    .contact-wrapper {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem;
+      margin-top: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--grad1);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; text-align: right; }
+    .form-group label { font-size: 0.8rem; color: var(--muted); }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 0.7rem 0.9rem;
+      transition: border-color 0.2s;
+      resize: none;
+      direction: rtl;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--accent1);
+    }
+
+    .form-group select option { background: #12121a; }
+
+    .form-full { grid-column: 1 / -1; }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 1rem;
+      padding: 0.9rem;
+      background: var(--grad1);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .submit-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 3rem 5% 2rem;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-top: 0.8rem;
+      max-width: 240px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-col ul li a {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--text); }
+
+    .footer-bottom {
+      padding: 1.5rem 5%;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .cta-section { grid-template-columns: 1fr; }
+      .cta-visual { height: 200px; }
+      footer { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .metrics { gap: 2rem; }
+    }
+
+    @media (max-width: 480px) {
+      footer { grid-template-columns: 1fr; }
+      .footer-col:not(.footer-brand) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <div class="logo">FexoCode</div>
+  <ul>
+    <li><a href="#services">الخدمات</a></li>
+    <li><a href="#about">عن الشركة</a></li>
+    <li><a href="#process">كيف نعمل</a></li>
+    <li><a href="#contact" class="nav-cta">تواصل معنا</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="badge">
+    <span class="badge-dot"></span>
+    متاح للمشاريع الجديدة
+  </div>
+
+  <h1>
+    نبني برمجيات<br />
+    <span class="gradient-text">تصنع الفارق</span>
+  </h1>
+
+  <p class="hero-sub">
+    شركة تقنية متخصصة في بناء تطبيقات الويب والموبايل، وتصميم أنظمة مخصصة تساعد مؤسستك على النمو بثقة وكفاءة.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">
+      ابدأ مشروعك ←
+    </a>
+    <a href="#services" class="btn-secondary">
+      استكشف خدماتنا
+    </a>
+  </div>
+
+  <div class="metrics">
+    <div class="metric">
+      <div class="metric-num">+120</div>
+      <div class="metric-label">مشروع مكتمل</div>
+    </div>
+    <div class="metric">
+      <div class="metric-num">98%</div>
+      <div class="metric-label">رضا العملاء</div>
+    </div>
+    <div class="metric">
+      <div class="metric-num">6+</div>
+      <div class="metric-label">سنوات خبرة</div>
+    </div>
+    <div class="metric">
+      <div class="metric-num">40+</div>
+      <div class="metric-label">عميل نشط</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICES ─── -->
+<section id="services">
+  <div class="section-label">الخدمات</div>
+  <h2 class="section-title">ما نقدمه لك</h2>
+  <p class="section-sub">نوفر حلولاً تقنية شاملة تغطي احتياجات مشروعك من الفكرة حتى الإطلاق وما بعده.</p>
+
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="card-icon icon-purple">⚡</div>
+      <div class="card-title">تطوير تطبيقات الويب</div>
+      <div class="card-desc">نبني منصات ويب سريعة وقابلة للتوسع باستخدام أحدث تقنيات React وNext.js وNode.js.</div>
+      <span class="card-tag tag-purple">Web Dev</span>
+    </div>
+
+    <div class="service-card">
+      <div class="card-icon icon-cyan">📱</div>
+      <div class="card-title">تطبيقات الجوال</div>
+      <div class="card-desc">تطبيقات iOS وAndroid بتجربة مستخدم احترافية باستخدام React Native وFlutter.</div>
+      <span class="card-tag tag-cyan">Mobile</span>
+    </div>
+
+    <div class="service-card">
+      <div class="card-icon icon-amber">🤖</div>
+      <div class="card-title">حلول الذكاء الاصطناعي</div>
+      <div class="card-desc">دمج نماذج الذكاء الاصطناعي في منتجاتك لتحليل البيانات وتحسين العمليات بشكل آلي.</div>
+      <span class="card-tag tag-amber">AI/ML</span>
+    </div>
+
+    <div class="service-card">
+      <div class="card-icon icon-pink">☁️</div>
+      <div class="card-title">البنية السحابية</div>
+      <div class="card-desc">نصمم ونشغل بنيتك التحتية على AWS وGCP بضمان الأمان والاستمرارية على مدار الساعة.</div>
+      <span class="card-tag tag-pink">Cloud & DevOps</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT / CODE VISUAL ─── -->
+<div class="cta-section" id="about">
+  <div>
+    <div class="section-label">عن الشركة</div>
+    <h2 class="section-title">مهندسون يفهمون<br /><span class="gradient-text">أهدافك التجارية</span></h2>
+    <p style="color: var(--muted); line-height: 1.8; margin-top: 1rem; font-size: 0.95rem;">
+      في FexoCode، لا نكتب كوداً فقط — نحل مشاكل حقيقية. فريقنا يجمع بين الكفاءة التقنية والفهم العميق لاحتياجات السوق السعودي والخليجي.
+    </p>
+    <p style="color: var(--muted); line-height: 1.8; margin-top: 1rem; font-size: 0.95rem;">
+      من الشركات الناشئة إلى المؤسسات الكبرى، نصمم حلولاً تقنية مصممة خصيصاً لك وقابلة للنمو معك.
+    </p>
+    <a href="#contact" class="btn-primary" style="display: inline-flex; margin-top: 2rem;">
+      تحدث مع الفريق ←
+    </a>
+  </div>
+
+  <div class="cta-visual reveal">
+    <div class="code-block">
+      <div><span class="cm">// FexoCode — building your future</span></div>
+      <div>&nbsp;</div>
+      <div><span class="kw">const</span> <span class="fn">launchProject</span> = <span class="kw">async</span> () =&gt; {</div>
+      <div>&nbsp;&nbsp;<span class="kw">const</span> team = <span class="kw">await</span> <span class="fn">assemble</span>({</div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;engineers: <span class="num">8</span>,</div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;designers: <span class="num">3</span>,</div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;quality: <span class="str">"premium"</span></div>
+      <div>&nbsp;&nbsp;});</div>
+      <div>&nbsp;</div>
+      <div>&nbsp;&nbsp;<span class="kw">return</span> {</div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;delivery: <span class="str">"on-time"</span>,</div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;support: <span class="str">"24/7"</span>,</div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;satisfaction: <span class="num">98</span> + <span class="str">"%"</span></div>
+      <div>&nbsp;&nbsp;};</div>
+      <div>};</div>
+      <div>&nbsp;</div>
+      <div><span class="fn">launchProject</span>();<span class="code-cursor"></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── PROCESS ─── -->
+<section id="process">
+  <div class="section-label">كيف نعمل</div>
+  <h2 class="section-title">منهجية واضحة<br /><span class="gradient-text">ونتائج مضمونة</span></h2>
+
+  <div class="process-steps reveal">
+    <div class="step">
+      <span class="step-num">01</span>
+      <div>
+        <div class="step-title">اكتشاف واستشارة</div>
+        <div class="step-desc">نجلس معك لفهم احتياجاتك وأهدافك التجارية، ونضع خطة تقنية واضحة وجدول زمني محدد.</div>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-num">02</span>
+      <div>
+        <div class="step-title">تصميم وتجربة مستخدم</div>
+        <div class="step-desc">نصمم واجهات سهلة ومؤثرة تعكس هوية علامتك التجارية، مع نماذج تفاعلية للمراجعة.</div>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-num">03</span>
+      <div>
+        <div class="step-title">تطوير وبناء</div>
+        <div class="step-desc">نبني المنتج باستخدام أفضل الممارسات، مع تحديثات منتظمة وتواصل مستمر طوال المشروع.</div>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-num">04</span>
+      <div>
+        <div class="step-title">إطلاق ودعم</div>
+        <div class="step-desc">نطلق المنتج بعد اختبار شامل، ونستمر في الدعم والتطوير لضمان استمرارية الأداء.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section>
+  <div class="section-label">آراء العملاء</div>
+  <h2 class="section-title">ماذا يقول عملاؤنا</h2>
+  <p class="section-sub">ثقة عملائنا هي أكبر إنجازاتنا.</p>
+
+  <div class="testimonials-grid reveal">
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p class="quote">«فريق محترف جداً، سلّموا المنصة قبل الموعد وبجودة تفوق توقعاتنا. تجربة رائعة من أول يوم.»</p>
+      <div class="client">
+        <div class="avatar av1">أح</div>
+        <div>
+          <div class="client-name">أحمد الحارثي</div>
+          <div class="client-role">مؤسس، منصة TechMart</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p class="quote">«حوّلوا فكرتنا لتطبيق جوال كامل في ثلاثة أشهر فقط. الدعم بعد الإطلاق ممتاز وسريع.»</p>
+      <div class="client">
+        <div class="avatar av2">سا</div>
+        <div>
+          <div class="client-name">سارة العتيبي</div>
+          <div class="client-role">مديرة منتج، LogiSa</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p class="quote">«عملنا على مشروع تكامل AI معقد وكانوا على مستوى التحدي تماماً. نتائج ملموسة من الأسبوع الأول.»</p>
+      <div class="client">
+        <div class="avatar av3">خا</div>
+        <div>
+          <div class="client-name">خالد الدوسري</div>
+          <div class="client-role">CTO، FinEdge Solutions</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="contact-wrapper">
+    <div class="section-label" style="text-align: center;">تواصل معنا</div>
+    <h2 class="section-title" style="text-align: center;">جاهز تبدأ مشروعك؟</h2>
+    <p class="section-sub" style="margin: 0 auto 0; text-align: center;">أرسل لنا تفاصيل مشروعك وسيتواصل معك فريقنا خلال 24 ساعة.</p>
+
+    <div class="contact-card reveal">
+      <div class="form-row">
+        <div class="form-group">
+          <label>الاسم الكامل</label>
+          <input type="text" placeholder="محمد العمري" />
+        </div>
+        <div class="form-group">
+          <label>البريد الإلكتروني</label>
+          <input type="email" placeholder="you@company.com" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>الجوال / واتساب</label>
+          <input type="tel" placeholder="+966 5x xxx xxxx" />
+        </div>
+        <div class="form-group">
+          <label>نوع المشروع</label>
+          <select>
+            <option>تطبيق ويب</option>
+            <option>تطبيق جوال</option>
+            <option>حل ذكاء اصطناعي</option>
+            <option>بنية سحابية</option>
+            <option>أخرى</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group form-full">
+          <label>اشرح فكرتك باختصار</label>
+          <textarea rows="4" placeholder="أريد بناء منصة تتيح..."></textarea>
+        </div>
+      </div>
+      <button class="submit-btn">إرسال ←</button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-brand">
+    <div class="logo">FexoCode</div>
+    <p>نبني برمجيات تصنع الفارق. شريكك التقني من الفكرة حتى الإطلاق وما بعده.</p>
+  </div>
+  <div class="footer-col">
+    <h4>الخدمات</h4>
+    <ul>
+      <li><a href="#">تطوير الويب</a></li>
+      <li><a href="#">تطبيقات الجوال</a></li>
+      <li><a href="#">الذكاء الاصطناعي</a></li>
+      <li><a href="#">البنية السحابية</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>الشركة</h4>
+    <ul>
+      <li><a href="#">عن الشركة</a></li>
+      <li><a href="#">فريق العمل</a></li>
+      <li><a href="#">المدونة</a></li>
+      <li><a href="#">وظائف</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>تواصل</h4>
+    <ul>
+      <li><a href="mailto:gigomov9@gmail.com">gigomov9@gmail.com</a></li>
+      <li><a href="tel:0532352091">0532352091</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  <span>© 2025 FexoCode. جميع الحقوق محفوظة.</span>
+  <span>صُنع بـ ♥ في المملكة العربية السعودية 🇸🇦</span>
+</div>
+
+<script>
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  document.querySelector('.submit-btn').addEventListener('click', function() {
+    this.textContent = 'تم الإرسال ✓';
+    this.style.background = 'linear-gradient(135deg, #059669, #06b6d4)';
+    setTimeout(() => {
+      this.textContent = 'إرسال ←';
+      this.style.background = '';
+    }, 3000);
+  });
+</script>
+</body>
+</html>
